@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Search</title>
+
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input { width: 100%; padding: 8px; margin-bottom: 10px; }
+    ul { padding: 0; list-style: none; }
+    li { padding: 6px 0; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+
+<body>
+  <h2>Student List</h2>
+
+  <input id="search" type="text" placeholder="Search by name or roll number..." />
+
+  <ul id="studentList"></ul>
+
+  <script>
+    const students = [
+      { name: "Krishna", roll: 101 },
+      { name: "Arjun", roll: 102 },
+      { name: "Meera", roll: 103 },
+      { name: "Ravi", roll: 104 },
+      { name: "Sita", roll: 105 }
+    ];
+
+    const search = document.getElementById("search");
+    const list = document.getElementById("studentList");
+
+    function render(data) {
+      list.innerHTML = data
+        .map((s) => `<li>${s.name} — ${s.roll}</li>`)
+        .join("");
+    }
+
+    render(students);
+
+    search.addEventListener("input", () => {
+      const q = search.value.toLowerCase();
+      const filtered = students.filter(
+        (s) =>
+          s.name.toLowerCase().includes(q) ||
+          s.roll.toString().includes(q)
+      );
+      render(filtered);
+    });
+  </script>
+</body>
+</html>
